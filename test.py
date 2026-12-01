@@ -1,16 +1,11 @@
 import pandas as pd
 import streamlit as st
 
-st.title("상품별 매출")
+st.title("월별 방문자")
+df = pd.DataFrame({"month": ["1월", "2월", "3월", "4월"],
+                   "visitors": [120, 150, 90, 180]})
 
-rows= [
-    {"product" : "book", "quantity" : 2, "price" : 12000},
-    {"product" : "pen", "quantity" : 5, "price" : 1500}
-]
-
-df = pd.DataFrame(rows)
-df["revenue"] = df["quantity"] * df["price"]
-
-st.dataframe(df, hide_index = False)
-st.bar_chart(df.set_index("product")["revenue"])
-st.metric("총매출", f"{int(df['revenue'].sum()):,}원")
+st.dataframe(df, hide_index=True)
+st.line_chart(df.set_index("month")["visitors"])
+st.metric("최대 방문", f"{df['visitors'].max}명")
+st.write("평균: ", df["visitors"].mean())
