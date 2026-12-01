@@ -118,11 +118,17 @@ with tab1:
     col1, col2, col3 = st.columns(3)
 
     col1.metric("총매출", f"{summary['revenue']:,}원")
+
     col2.metric("총 판매 수량", f"{summary['quantity']:,}개")
+
     col3.metric("거래 건수", f"{len(filtered)}건")
 
     # 탭 1: 📊 매출 대시보드 > 4번
     left, right = st.columns([1.2, 2])
+
+
+    # 확인해야 하는 부분
+
     with left:
         st.subheader("상세 거래 내역")
 
@@ -167,7 +173,7 @@ with tab2:
     # 탭 2: 💳 POS 주문 입력 > 3번
     if submitted:
         clean_name = p_name.strip()
-        
+
         if not clean_name or len(clean_name) > 40:
             st.error("상품명은 공백 제외 1~40글자로 입력하세요.")
         
@@ -182,9 +188,7 @@ with tab3:
     # 탭 3: 💬 매출 도우미 챗봇 > 1번
     st.subheader("데이터 기반 간단 Q & A")
 
-    for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
-            st.write(msg["content"])
+    
 
     # 탭 3: 💬 매출 도우미 챗봇 > 2번
     question = st.chat_input("매출에 대해 질문해 보세요 (예] 총 매출 알려줘, 가장 잘 팔린 상품은?)")
