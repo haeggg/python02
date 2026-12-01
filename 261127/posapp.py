@@ -70,8 +70,6 @@ if st.button("POS 입력 내역 초기화"):
 
 
 if uploaded is None:
-
-    #43페이지
     
     sample_path = Path(__file__).resolve().parent / "data" / "sales.csv"
     
@@ -96,6 +94,8 @@ all_rows = base_rows + st.session_state.pos_orders
 
 
 
+
+
 # 4. 메인 3개 탭 구현 요구사항 > 1번
 
 tab1, tab2, tab3= st.tabs(["📊 매출 대시보드", "💳 POS 주문 입력", "💬 매출 도우미 챗봇"])
@@ -104,6 +104,8 @@ tab1, tab2, tab3= st.tabs(["📊 매출 대시보드", "💳 POS 주문 입력",
 # 4. 메인 3개 탭 구현 요구사항 > 탭 1: 📊 매출 대시보드 
 
 with tab1:
+
+    st.subheader("매출 대시보드 차트")
 
     # 탭 1: 📊 매출 대시보드 > 1번
     selected = st.selectbox("조회할 상품 선택", ["전체"] + sorted({row["product"] for row in all_rows}))
@@ -145,8 +147,7 @@ with tab1:
     with right:
         st.subheader("상품별 매출 비중")
 
-        if summary["by_product"] == True:
-            st.bar_chart(summary["by_product"])
+        st.bar_chart(summary["by_product"])
 
 
 # 4. 메인 3개 탭 구현 요구사항 > 탭 2: 💳 POS 주문 입력
