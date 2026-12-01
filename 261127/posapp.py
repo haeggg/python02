@@ -146,9 +146,7 @@ with tab1:
     with right:
         st.subheader("상품별 매출 비중")
 
-        summary["by_product"] = True
-
-        if summary["by_product"] == True:
+        if summary["by_product"]:
             st.bar_chart(summary["by_product"])         # 확인해야 하는 부분
 
 
