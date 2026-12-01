@@ -1,11 +1,17 @@
 import streamlit as st
 
-st.title("구매 금액 계산")
+st.title("배송비 계산")
 
-name = st.text_input("이름")
-quantity = st.number_input("수량", min_value=1, max_value=100, value=1)
-total = int(quantity) * 8000
+region = st.selectbox("지역", ["서울", "지방", "제주"])
+weight = st.slider("무게(kg)", min_value=1, max_value=20, value=1)
+express = st.checkbox("빠른 배송")
 
-st.metric("총액", f"{total:,}원")
-if st.button("인사"):
-    st.write(f"안녕하세요, {name.strip() or "학습자"}님")
+fee = {"서울" : 3000, "지방": 4000, "제주": 5000}[region]
+
+if weight > 5:
+    fee *= 1000
+
+if express:
+    fee *= 2000
+
+st.metric("배송비", f"{fee:,}원")
