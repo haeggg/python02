@@ -128,9 +128,6 @@ with tab1:
     # 탭 1: 📊 매출 대시보드 > 4번
     left, right = st.columns([1.2, 2])
 
-
-    # 확인해야 하는 부분
-
     with left:
         st.subheader("상세 거래 내역")
 
@@ -147,7 +144,8 @@ with tab1:
     with right:
         st.subheader("상품별 매출 비중")
 
-        st.bar_chart(summary["by_product"])
+        if summary["by_product"] == True:
+            st.bar_chart(summary["by_product"])         # 확인해야 하는 부분
 
 
 # 4. 메인 3개 탭 구현 요구사항 > 탭 2: 💳 POS 주문 입력
@@ -161,12 +159,12 @@ with tab2:
         #37페이지 참고
 
         # 탭 2: 💳 POS 주문 입력 > 2-1번
-        p_name = st.text_input("상품명 (1~40자): ")
+        p_name = st.text_input("상품명 (1~40자)")
 
         # 탭 2: 💳 POS 주문 입력 > 2-2번
         c1, c2 = st.columns(2)
-        p_qty = c1.number_input("수량: ", min_value=1, max_value=1000, value=1)
-        p_price = c2.number_input("단가(원): ", min_value=100, max_value=1_000_000, value=5000, step=500)
+        p_qty = c1.number_input("수량", min_value=1, max_value=1000, value=1)
+        p_price = c2.number_input("단가(원)", min_value=100, max_value=1_000_000, value=5000, step=500)
 
         # 탭 2: 💳 POS 주문 입력 > 2-3번
         submitted = st.form_submit_button("주문 추가")
@@ -223,7 +221,7 @@ with tab3:
             best = max(total_summary["by_product"].items(), key=lambda x: x[1])
             reply = f"매출 1위 상품은 **{best[0]}**이며, 총 **{best[1]:,}원**의 매출을 기록했습니다."
 
-    if "수량" in prompt or "건수" in prompt:
+    elif "수량" in prompt or "건수" in prompt:
         reply = f"총 거래 건수는 **{len(all_rows)}건**, 총 판매 수량은 **{total_summary['quantity']:,}개**입니다."
 
     # 탭 3: 💬 매출 도우미 챗봇 > 4번
