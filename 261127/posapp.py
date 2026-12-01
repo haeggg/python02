@@ -9,7 +9,7 @@ from common import parse_sales, summarize
 
 # 1. 기본 환경 및 모듈 임포트 > 3번
 
-st.set_page_config(page_title="미니 POS & 매출 분석기", layout="wide")
+st.set_page_config(page_title="미니 POS & 매출 분석기")
 
 
 # 1. 기본 환경 및 모듈 임포트 > 4번
