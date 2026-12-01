@@ -115,10 +115,6 @@ with tab1:
         r for r in all_rows if r["product"] == selected
     ]
     summary = get_cached_summary(filtered)
-    if summary["by_product"] == True:
-        st.write("값이 있음")
-    else:
-        st.write("값이 없음")
 
     # 탭 1: 📊 매출 대시보드 > 3번
     col1, col2, col3 = st.columns(3)
@@ -148,7 +144,7 @@ with tab1:
     with right:
         st.subheader("상품별 매출 비중")
 
-        if summary["by_product"] == True:
+        if summary["by_product"]:
             st.bar_chart(summary["by_product"])         # 확인해야 하는 부분
 
 
