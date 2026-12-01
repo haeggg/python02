@@ -116,6 +116,8 @@ with tab1:
     ]
     summary = get_cached_summary(filtered)
 
+    st.write(summary)
+
 
 
     # 탭 1: 📊 매출 대시보드 > 3번
