@@ -70,14 +70,15 @@ if st.button("POS 입력 내역 초기화"):
 
 
 if uploaded is None:
+
+    #43페이지
     
     sample_path = Path(__file__).resolve().parent / "data" / "sales.csv"
-    raw = uploaded.getvalue() if uploaded else sample_path.read_bytes
     
-    if sample_path is None: 
-        base_rows = [{"product": "book", "quantity" : 2, "price" : 12000}, {"product": "pen", "quantity": 5, "price": 1500}]
-    else:
+    if sample_path == True: 
         base_rows = parse_sales(sample_path.read_bytes())
+    else:
+        base_rows = [{"product": "book", "quantity" : 2, "price" : 12000}, {"product": "pen", "quantity": 5, "price": 1500}]
             
 else:
     try:
