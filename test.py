@@ -1,9 +1,9 @@
 import streamlit as st
 
 st.title("구매 금액 계산")
-name = st.text_input("이름")
 
-quantity = st.number_input("수량", min_value=100, value=1)
+name = st.text_input("이름")
+quantity = st.number_input("수량", min_value=1, max_value=100, value=1)
 total = int(quantity) * 8000
 
 st.metric("총액", f"{total:,}원")
