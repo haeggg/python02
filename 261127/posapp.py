@@ -191,11 +191,12 @@ with tab3:
 
     # 탭 3: 💬 매출 도우미 챗봇 > 2번
     question = st.chat_input("매출에 대해 질문해 보세요 (예] 총 매출 알려줘, 가장 잘 팔린 상품은?)")
-    
-    for role, content in [("user", question)]:
-        st.session_state.messages.append({"role": role, "content": content})
-        with st.chat_message(role):
-            st.write(content)
+
+    if question and question.strip():
+        for role, content in [("user", question)]:
+            st.session_state.messages.append({"role": role, "content": content})
+            with st.chat_message(role):
+                st.write(content)
 
 
     
