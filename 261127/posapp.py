@@ -1,6 +1,5 @@
 # 1. 기본 환경 및 모듈 임포트 > 1, 2번
 
-from click import prompt
 import pandas as pd
 import streamlit as st
 
@@ -190,10 +189,10 @@ with tab3:
 
 
     # 탭 3: 💬 매출 도우미 챗봇 > 2번
-    question = st.chat_input("매출에 대해 질문해 보세요 (예] 총 매출 알려줘, 가장 잘 팔린 상품은?)")
+    prompt = st.chat_input("매출에 대해 질문해 보세요 (예] 총 매출 알려줘, 가장 잘 팔린 상품은?)")
 
-    if question and question.strip():
-        for role, content in [("user", question)]:
+    if prompt and prompt.strip():
+        for role, content in [("user", prompt)]:
             st.session_state.messages.append({"role": role, "content": content})
             with st.chat_message(role):
                 st.write(content)
@@ -219,10 +218,15 @@ with tab3:
             reply = "아직 등록된 상품 데이터가 없습니다."
         else:
             best = max(total_summary["by_product"].items(), key=lambda x: x[1])
-            reply = f"매출 1위 상품은 **{best[0]}**이며, 총 {best[1]:,}원**의 매출을 기록했습니다."
+            reply = f"매출 1위 상품은 **{best[0]}**이며, 총 **{best[1]:,}원**의 매출을 기록했습니다."
 
     if "수량" in prompt or "건수" in prompt:
         reply = f"총 거래 건수는 **{len(all_rows)}건**, 총 판매 수량은 **{total_summary['quantity']:,}개**입니다."
 
     # 탭 3: 💬 매출 도우미 챗봇 > 4번
+
+    for role, content in [("assistant", reply)]:
+                st.session_state.messages.append({"role": role, "content": content})
+                with st.chat_message(role):
+                    st.write(content)
         
