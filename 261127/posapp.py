@@ -226,8 +226,8 @@ with tab3:
 
     # 탭 3: 💬 매출 도우미 챗봇 > 4번
 
-    for role, content in [("assistant", reply)]:
-                st.session_state.messages.append({"role": role, "content": content})
-                with st.chat_message(role):
-                    st.write(content)
+        for role, content in [("assistant", reply)]:
+            st.session_state.messages.append({"role": role, "content": content})
+            with st.chat_message(role):
+                st.write(content)
         
