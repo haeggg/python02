@@ -7,5 +7,8 @@ df = pd.DataFrame({"month": ["1월", "2월", "3월", "4월"],
 
 st.dataframe(df, hide_index=True)
 st.line_chart(df.set_index("month")["visitors"])
-st.metric("최대 방문", f"{df['visitors'].max}명")
+# line_chart : 선 그래프
+# set_index : (인덱스 설정)[그래프 설정]
+
+st.metric("최대 방문", f"{df['visitors'].max()}명")
 st.write("평균: ", df["visitors"].mean())
