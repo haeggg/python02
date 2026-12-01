@@ -144,7 +144,8 @@ with tab1:
     with right:
         st.subheader("상품별 매출 비중")
 
-        st.bar_chart(summary["by_product"])         # 확인해야 하는 부분
+        if summary["by_product"] == True:
+            st.bar_chart(summary["by_product"])         # 확인해야 하는 부분
 
 
 # 4. 메인 3개 탭 구현 요구사항 > 탭 2: 💳 POS 주문 입력
@@ -202,7 +203,9 @@ with tab3:
     # 탭 3: 💬 매출 도우미 챗봇 > 3번
 
     total_summary = get_cached_summary(all_rows)
-        
+
+    #확인해야 할 부분
+    
     if "총매출" in prompt or "매출" in prompt:
         reply = f"현재 누적 총 매출은 **{total_summary['revenue']:,}원**입니다."
 
