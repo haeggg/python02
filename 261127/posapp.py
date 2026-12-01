@@ -71,16 +71,14 @@ if st.button("POS 입력 내역 초기화"):
 
 
 if uploaded is None:
-    try:
-        sample_path = Path(__file__).resolve().parent / "data" / "sales.csv"
-        raw = uploaded.getvalue() if uploaded else sample_path.read_bytes
-        
-        if sample_path is None: 
-            base_rows = [{"product": "book", "quantity" : 2, "price" : 12000}, {"product": "pen", "quantity": 5, "price": 1500}]
-        else:
-            base_rows = parse_sales(sample_path.read_bytes())
-    except:
-        st.sidebar.error("파일이 없습니다.")
+    
+    sample_path = Path(__file__).resolve().parent / "data" / "sales.csv"
+    raw = uploaded.getvalue() if uploaded else sample_path.read_bytes
+    
+    if sample_path is None: 
+        base_rows = [{"product": "book", "quantity" : 2, "price" : 12000}, {"product": "pen", "quantity": 5, "price": 1500}]
+    else:
+        base_rows = parse_sales(sample_path.read_bytes())
             
 else:
     try:
@@ -153,6 +151,8 @@ with tab2:
     st.subheader("신규 현장 주문 등록")
     with st.form("pos_form", clear_on_submit=True):
 
+        #37페이지 참고
+
         # 탭 2: 💳 POS 주문 입력 > 2-1번
         p_name = st.text_input("상품명 (1~40자): ")
 
@@ -164,12 +164,15 @@ with tab2:
         # 탭 2: 💳 POS 주문 입력 > 2-3번
         submitted = st.form_submit_button("주문 추가")
 
-        # 탭 2: 💳 POS 주문 입력 > 3번
-        if submitted:
-            clean_name = p_name.strip()
-            if not clean_name or len(clean_name) > 40:
-                st.session_state.pos_orders.append({"product": clean_name, "quantity": int(p_qty), "price": int(p_price)})
-                st.success(f"'{clean_name}' {p_qty}개 (총 {p_qty * p_price}원) 주문이 등록되었습니다! 대시보드 탭에서 확인하세요.")
+    # 탭 2: 💳 POS 주문 입력 > 3번
+    if submitted:
+        clean_name = p_name.strip()
+        
+        if not clean_name or len(clean_name) > 40:
+            st.error("상품명은 공백 제외 1~40글자로 입력하세요.")
+        
+        st.session_state.pos_orders.append({"product": clean_name, "quantity": int(p_qty), "price": int(p_price)})
+        st.success(f"'{clean_name}' {p_qty}개 (총 {p_qty * p_price:,}원) 주문이 등록되었습니다! 대시보드 탭에서 확인하세요.")
 
 
 # 4. 메인 3개 탭 구현 요구사항 > 탭 3: 💬 매출 도우미 챗봇
