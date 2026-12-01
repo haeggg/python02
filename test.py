@@ -1,19 +1,19 @@
 import streamlit as st
 
-st.set_page_config(page_title="학습 안내", layout="wide")
+st.set_page_config(page_title="과정 소개", layout="wide")
 
-st.title("개발자반")
+st.title("과정 소개")
+tab1, tab2 = st.tabs(["Python", "Streamlit"])
 
-st.markdown("**오늘 목표**: 입력과 결과를 구분합니다.")
-st.sidebar.header("학습안내")
-st.sidebar.write("총 60시간")
+with tab1:
+    st.subheader("20시간")
+    st.markdown("- 변수와 자료형\n- 함수와 자료구조")
 
-left, right = st.columns(2)
+with tab2:
+    st.subheader("20시간")
+    st.markdown("- 위젯과 레이아웃\n- 데이터 대시보드")
 
-with left:
-    st.header("입력")
-    st.write("왼쪽에서 조건을 고릅니다.")
+with st.expander("수업 규칙 보기"):
+    st.write("코드는 저장한 뒤 실행합니다.")
 
-with right:
-    st.header("결과")
-    st.write("오른쪽에서 결과를 확인합니다.")
+st.sidebar.info("총 60시간 과정")
