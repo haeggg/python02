@@ -116,6 +116,9 @@ with tab1:
     ]
     summary = get_cached_summary(filtered)
 
+    if summary == True:
+        st.write(summary)
+
     # 탭 1: 📊 매출 대시보드 > 3번
     col1, col2, col3 = st.columns(3)
 
