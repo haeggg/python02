@@ -144,8 +144,7 @@ with tab1:
     with right:
         st.subheader("상품별 매출 비중")
 
-        if summary["product"] == True:
-            st.bar_chart(summary["product"])         # 확인해야 하는 부분
+        st.bar_chart(summary["by_product"])         # 확인해야 하는 부분
 
 
 # 4. 메인 3개 탭 구현 요구사항 > 탭 2: 💳 POS 주문 입력
