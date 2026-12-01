@@ -187,9 +187,10 @@ with tab3:
     # 탭 3: 💬 매출 도우미 챗봇 > 1번
     st.subheader("데이터 기반 간단 Q & A")
 
+    # st.session_state.messages의 각 메시지를 st.chat_message(msg["role"])과 st.write(msg["content"])로 렌더링
 
     # 탭 3: 💬 매출 도우미 챗봇 > 2번
-    prompt = st.chat_input("매출에 대해 질문해 보세요 (예] 총 매출 알려줘, 가장 잘 팔린 상품은?)")
+    prompt = st.chat_input("매출에 대해 질문해 보세요 (예] 총매출 알려줘, 가장 잘 팔린 상품은?)")
 
     if prompt and prompt.strip():
 
@@ -203,26 +204,9 @@ with tab3:
 
     total_summary = get_cached_summary(all_rows)
 
-    # total_summary = get_cached_summary(all_rows) 기준으로 응답 문자열 reply를 생성합니다:
-    # "총매출" in prompt or "매출" in prompt: f"현재 누적 총매출은 **{total_summary['revenue']:,}원**입니다."
-    # "인기" in prompt or "가장" in prompt or "상품" in prompt: total_summary["by_product"]가 있으면 best = max(total_summary["by_product"].items(), key=lambda x: x[1])로 f"매출 1위 상품은 **{best[0]}**이며, 총 **{best[1]:,}원**의 매출을 기록했습니다.", 없으면 "아직 등록된 상품 데이터가 없습니다."
-    # "수량" in prompt or "건수" in prompt: f"총 거래 건수는 **{len(all_rows)}건**, 총 판매 수량은 **{total_summary['quantity']:,}개**입니다."
-    # 그 외: "질문을 이해하지 못했습니다. **'총매출'**, **'인기 상품'**, **'판매 수량'** 키워드를 포함해 질문해 주세요!"
-
     reply = "질문을 이해하지 못했습니다. **'총매출'**, **'인기상품'**, **'판매수량'** 키워드를 포함해 질문해 주세요!"
         
-    if "총매출" in prompt or "매출" in prompt:
-        reply = f"현재 누적 총 매출은 **{total_summary['revenue']:,}원**입니다."
-
-    elif "인기" in prompt or "가장" in prompt or "상품" in prompt:
-        if total_summary["by_product"] == True:
-            reply = "아직 등록된 상품 데이터가 없습니다."
-        else:
-            best = max(total_summary["by_product"].items(), key=lambda x: x[1])
-            reply = f"매출 1위 상품은 **{best[0]}**이며, 총 **{best[1]:,}원**의 매출을 기록했습니다."
-
-    elif "수량" in prompt or "건수" in prompt:
-        reply = f"총 거래 건수는 **{len(all_rows)}건**, 총 판매 수량은 **{total_summary['quantity']:,}개**입니다."
+    
 
     # 탭 3: 💬 매출 도우미 챗봇 > 4번
 
