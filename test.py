@@ -11,6 +11,6 @@ rows= [
 df = pd.DataFrame(rows)
 df["revenue"] = df["quantity"] * df["price"]
 
-st.dataframe(df, hide_index = True)
+st.dataframe(df, hide_index = False)
 st.bar_chart(df.set_index("product")["revenue"])
 st.metric("총매출", f"{int(df['revenue'].sum()):,}원")
